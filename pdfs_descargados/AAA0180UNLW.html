@@ -1,0 +1,786 @@
+
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>AAA0180UNLW - VUR</title>
+                <style>
+            @font-face {
+                font-family: 'Skia';
+                src: local('Skia');
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 10pt;
+                line-height: 1.4;
+                color: #000000;
+                background-color: #ffffff;
+                padding: 10px;
+            }
+            h1, h2, h3 {
+                color: #000000;
+                margin: 0.8em 0 0.4em;
+                font-weight: bold;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            h1 {
+                font-size: 14pt;
+            }
+            h2 {
+                font-size: 12pt;
+            }
+            h3 {
+                font-size: 11pt;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 10px 0;
+                border: 1px solid #000000;
+            }
+            th, td {
+                padding: 6px;
+                border: 1px solid #000000;
+                text-align: left;
+                font-size: 9pt;
+            }
+            th {
+                background-color: #f2f2f2;
+                font-weight: bold;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .header {
+                border-bottom: 1px solid #000000;
+                padding-bottom: 5px;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+            .footer {
+                border-top: 1px solid #000000;
+                padding-top: 5px;
+                margin-top: 10px;
+                text-align: center;
+                font-size: 8pt;
+            }
+            /* Estilos específicos para VUR */
+            .vur-header {
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .vur-title {
+                font-weight: bold;
+                font-size: 12pt;
+                text-transform: uppercase;
+            }
+            .vur-subtitle {
+                font-size: 10pt;
+                margin-top: 5px;
+            }
+            .vur-section {
+                margin: 15px 0;
+                padding: 5px;
+                border: 1px solid #cccccc;
+            }
+            .vur-section-title {
+                font-weight: bold;
+                background-color: #f2f2f2;
+                padding: 3px;
+                margin-bottom: 5px;
+            }
+            .vur-data-row {
+                display: flex;
+                margin-bottom: 3px;
+            }
+            .vur-data-label {
+                font-weight: bold;
+                width: 40%;
+            }
+            .vur-data-value {
+                width: 60%;
+            }
+            </style>
+            </head>
+            <body>
+                <html ng-app="vurConsulta" class="ng-scope"><head><style type="text/css">@charset "UTF-8";[ng\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide:not(.ng-hide-animate){display:none !important;}ng\:form{display:block;}.ng-animate-shim{visibility:hidden;}.ng-anchor{position:absolute;}</style>
+        <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+        <meta http-equiv="cache-control" content="max-age=0">
+        <meta http-equiv="cache-control" content="no-cache">
+        <meta http-equiv="expires" content="0">
+        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT">
+        <meta http-equiv="pragma" content="no-cache">
+        
+        
+        <title>Consultas VUR</title>
+        <link rel="stylesheet" type="text/css" href="./css/libraries/bootstrap.min.css">
+        <link rel="stylesheet" type="text/css" href="./css/libraries/font-awesome.min.css">
+        <link rel="stylesheet" type="text/css" href="./css/libraries/abn_tree.css">
+        <link rel="stylesheet" type="text/css" href="./css/main.css">
+        <link rel="stylesheet" type="text/css" href="./css/print.css" media="print">
+        <script type="text/javascript" src="./js/vendor/jquery-2.1.4.min.js"></script>
+        <script type="text/javascript" src="./js/vendor/bootstrap.min.js"></script>
+        <script type="text/javascript" src="./js/vendor/angular.min.js"></script>
+        <script type="text/javascript" src="./js/vendor/angular-route.js"></script>
+        <script type="text/javascript" src="./js/vendor/angular-cookies.min.js"></script>
+        <script type="text/javascript" src="./js/vendor/dirPagination.js"></script>
+    </head>
+    <body class="">
+        <!-- ngView:  --><div ng-view="" class="wrapper ng-scope"><div class="ng-scope">
+    <div class="panel panel-primary ng-hide" ng-show="pantallaFiltros">
+        <div class="panel-heading ng-binding">Consulta General del Inmueble - Datos Básicos del Inmueble</div>
+        <div class="panel-body">
+            <div>Los campos marcados con * son requeridos</div>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <label for="selectDepartamento">Departamento<span class="required">*</span></label>
+                    <select id="selectDepartamento" class="form-control ng-pristine ng-untouched ng-valid ng-valid-required" ng-required="true" ng-model="datosFormulario.departamento" ng-options="option.nombre for option in departamentos track by option.id" ng-change="getMunicipios(datosFormulario.departamento)" ng-disabled="!activar.departamento" required="required"><option label="TODOS" value="0" selected="selected">TODOS</option><option label="AMAZONAS" value="91">AMAZONAS</option><option label="ANTIOQUIA" value="05">ANTIOQUIA</option><option label="ARAUCA" value="81">ARAUCA</option><option label="ATLANTICO" value="08">ATLANTICO</option><option label="BOGOTA D.C." value="11">BOGOTA D.C.</option><option label="BOLIVAR" value="13">BOLIVAR</option><option label="BOYACA" value="15">BOYACA</option><option label="CALDAS" value="17">CALDAS</option><option label="CAQUETA" value="18">CAQUETA</option><option label="CASANARE" value="85">CASANARE</option><option label="CAUCA" value="19">CAUCA</option><option label="CESAR" value="20">CESAR</option><option label="CHOCO" value="27">CHOCO</option><option label="CORDOBA" value="23">CORDOBA</option><option label="CUNDINAMARCA" value="25">CUNDINAMARCA</option><option label="GUAINIA" value="94">GUAINIA</option><option label="GUAJIRA" value="44">GUAJIRA</option><option label="GUAVIARE" value="95">GUAVIARE</option><option label="HUILA" value="41">HUILA</option><option label="MAGDALENA" value="47">MAGDALENA</option><option label="META" value="50">META</option><option label="NARIÑO" value="52">NARIÑO</option><option label="NORTE DE SANTANDER" value="54">NORTE DE SANTANDER</option><option label="PUTUMAYO" value="86">PUTUMAYO</option><option label="QUINDIO" value="63">QUINDIO</option><option label="RISARALDA" value="66">RISARALDA</option><option label="SAN ANDRES ISLA" value="88">SAN ANDRES ISLA</option><option label="SANTANDER" value="68">SANTANDER</option><option label="SUCRE" value="70">SUCRE</option><option label="TOLIMA" value="73">TOLIMA</option><option label="VALLE" value="76">VALLE</option><option label="VAUPES" value="97">VAUPES</option><option label="VICHADA" value="99">VICHADA</option></select>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                    <label for="selectMunicipio">Municipio<span class="required">*</span></label>
+                    <select id="selectMunicipio" class="form-control ng-pristine ng-untouched ng-valid ng-valid-required" ng-required="true" ng-model="datosFormulario.municipio" ng-options="option.nombre for option in municipios track by option.id" ng-disabled="!activar.municipio" required="required"><option label="TODOS" value="0" selected="selected">TODOS</option></select>
+                </div>
+            </div>
+        </div>
+    </div>	
+    <div class="panel panel-primary ng-hide" ng-show="pantallaFiltros">
+        <div class="panel-heading">Seleccione el Criterio de Búsqueda</div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12">
+                    <label for="criterio">Criterio de búsqueda<span class="required">*</span></label>
+                    <select id="criterio" class="form-control ng-untouched ng-valid ng-valid-required ng-dirty ng-valid-parse" ng-required="true" ng-model="datosFormulario.parametroBusqueda" ng-options="option.nombre for option in parametrosBusqueda track by option.id" ng-change="tipoConsulta(datosFormulario.parametroBusqueda)" required="required"><option label="Matrícula" value="1" selected="selected">Matrícula</option><option label="Documento" value="2">Documento</option><option label="Referencia Catastral" value="3" selected="selected">Referencia Catastral</option><option label="Cédula Catastral" value="4">Cédula Catastral</option><option label="Datos del Propietario Natural" value="5">Datos del Propietario Natural</option><option label="Datos del Propietario Jurídico" value="6">Datos del Propietario Jurídico</option><option label="Todos" value="7">Todos</option></select>
+                </div>
+            </div>
+            <br>
+            <div class="panel panel-default ng-hide" ng-show="controlPantalla.matricula">
+                <div class="panel-heading">Matrícula</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="circulo">Círculo Registral</label>
+                        <select id="circulo" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.circuloRegistral" ng-options="option.nombre for option in circulosRegistrales track by option.id"><option label="ORIP -  APARTADO - ( 008 )" value="558" selected="selected">ORIP -  APARTADO - ( 008 )</option><option label="ORIP - ABEJORRAL - ( 002 )" value="365">ORIP - ABEJORRAL - ( 002 )</option><option label="ORIP - ACACIAS - ( 232 )" value="303">ORIP - ACACIAS - ( 232 )</option><option label="ORIP - AGUA DE DIOS - ( 150 )" value="275">ORIP - AGUA DE DIOS - ( 150 )</option><option label="ORIP - AGUACHICA - ( 196 )" value="292">ORIP - AGUACHICA - ( 196 )</option><option label="ORIP - AGUADAS - ( 102 )" value="270">ORIP - AGUADAS - ( 102 )</option><option label="ORIP - AMALFI - ( 003 )" value="366">ORIP - AMALFI - ( 003 )</option><option label="ORIP - AMBALEMA - ( 351 )" value="356">ORIP - AMBALEMA - ( 351 )</option><option label="ORIP - ANDES - ( 004 )" value="367">ORIP - ANDES - ( 004 )</option><option label="ORIP - ANSERMA - ( 103 )" value="332">ORIP - ANSERMA - ( 103 )</option><option label="ORIP - APIA - ( 292 )" value="323">ORIP - APIA - ( 292 )</option><option label="ORIP - ARAUCA - ( 410 )" value="437">ORIP - ARAUCA - ( 410 )</option><option label="ORIP - ARMENIA - ( 280 )" value="88">ORIP - ARMENIA - ( 280 )</option><option label="ORIP - ARMERO - ( 352 )" value="357">ORIP - ARMERO - ( 352 )</option><option label="ORIP - AYAPEL - ( 141 )" value="287">ORIP - AYAPEL - ( 141 )</option><option label="ORIP - BARBACOAS - ( 242 )" value="266">ORIP - BARBACOAS - ( 242 )</option><option label="ORIP - BARICHARA - ( 302 )" value="384">ORIP - BARICHARA - ( 302 )</option><option label="ORIP - BARRANCABERMEJA - ( 303 )" value="345">ORIP - BARRANCABERMEJA - ( 303 )</option><option label="ORIP - BARRANQUILLA - ( 040 )" value="4">ORIP - BARRANQUILLA - ( 040 )</option><option label="ORIP - BELEN DE UMBRIA - ( 293 )" value="322">ORIP - BELEN DE UMBRIA - ( 293 )</option><option label="ORIP - BOGOTA CENTRO - ( 50C )" value="2">ORIP - BOGOTA CENTRO - ( 50C )</option><option label="ORIP - BOGOTA NORTE - ( 50N )" value="1">ORIP - BOGOTA NORTE - ( 50N )</option><option label="ORIP - BOGOTA SUR - ( 50S )" value="3">ORIP - BOGOTA SUR - ( 50S )</option><option label="ORIP - BOLIVAR ANTIOQUIA - ( 005 )" value="352">ORIP - BOLIVAR ANTIOQUIA - ( 005 )</option><option label="ORIP - BOLIVAR CAUCA - ( 122 )" value="290">ORIP - BOLIVAR CAUCA - ( 122 )</option><option label="ORIP - BUCARAMANGA - ( 300 )" value="68">ORIP - BUCARAMANGA - ( 300 )</option><option label="ORIP - BUENAVENTURA - ( 372 )" value="215">ORIP - BUENAVENTURA - ( 372 )</option><option label="ORIP - BUGA - ( 373 )" value="325">ORIP - BUGA - ( 373 )</option><option label="ORIP - CACHIRA - ( 261 )" value="310">ORIP - CACHIRA - ( 261 )</option><option label="ORIP - CAJAMARCA - ( 354 )" value="314">ORIP - CAJAMARCA - ( 354 )</option><option label="ORIP - CALARCA - ( 282 )" value="320">ORIP - CALARCA - ( 282 )</option><option label="ORIP - CALI - ( 370 )" value="148">ORIP - CALI - ( 370 )</option><option label="ORIP - CALOTO - ( 124 )" value="257">ORIP - CALOTO - ( 124 )</option><option label="ORIP - CAQUEZA - ( 152 )" value="335">ORIP - CAQUEZA - ( 152 )</option><option label="ORIP - CARTAGENA - ( 060 )" value="597">ORIP - CARTAGENA - ( 060 )</option><option label="ORIP - CARTAGO - ( 375 )" value="265">ORIP - CARTAGO - ( 375 )</option><option label="ORIP - CAUCASIA - ( 015 )" value="416">ORIP - CAUCASIA - ( 015 )</option><option label="ORIP - CAÑASGORDAS - ( 006 )" value="353">ORIP - CAÑASGORDAS - ( 006 )</option><option label="ORIP - CERETE - ( 143 )" value="280">ORIP - CERETE - ( 143 )</option><option label="ORIP - CHAPARRAL - ( 355 )" value="5">ORIP - CHAPARRAL - ( 355 )</option><option label="ORIP - CHARALA - ( 306 )" value="380">ORIP - CHARALA - ( 306 )</option><option label="ORIP - CHIMICHAGUA - ( 192 )" value="297">ORIP - CHIMICHAGUA - ( 192 )</option><option label="ORIP - CHINACOTA - ( 264 )" value="307">ORIP - CHINACOTA - ( 264 )</option><option label="ORIP - CHINU - ( 144 )" value="281">ORIP - CHINU - ( 144 )</option><option label="ORIP - CHIQUINQUIRA - ( 072 )" value="126">ORIP - CHIQUINQUIRA - ( 072 )</option><option label="ORIP - CHOCONTA - ( 154 )" value="457">ORIP - CHOCONTA - ( 154 )</option><option label="ORIP - CIENAGA - ( 222 )" value="256">ORIP - CIENAGA - ( 222 )</option><option label="ORIP - CONCEPCION - ( 308 )" value="341">ORIP - CONCEPCION - ( 308 )</option><option label="ORIP - CONTRATACION - ( 161 )" value="379">ORIP - CONTRATACION - ( 161 )</option><option label="ORIP - CONVENCION - ( 266 )" value="328">ORIP - CONVENCION - ( 266 )</option><option label="ORIP - COROZAL - ( 342 )" value="284">ORIP - COROZAL - ( 342 )</option><option label="ORIP - CUCUTA - ( 260 )" value="192">ORIP - CUCUTA - ( 260 )</option><option label="ORIP - DABEIBA - ( 007 )" value="368">ORIP - DABEIBA - ( 007 )</option><option label="ORIP - DOSQUEBRADAS - ( 294 )" value="236">ORIP - DOSQUEBRADAS - ( 294 )</option><option label="ORIP - DUITAMA - ( 074 )" value="364">ORIP - DUITAMA - ( 074 )</option><option label="ORIP - EL BANCO - ( 224 )" value="316">ORIP - EL BANCO - ( 224 )</option><option label="ORIP - EL CARMEN DE BOLIVAR - ( 062 )" value="385">ORIP - EL CARMEN DE BOLIVAR - ( 062 )</option><option label="ORIP - EL COCUY - ( 076 )" value="362">ORIP - EL COCUY - ( 076 )</option><option label="ORIP - ESPINAL - ( 357 )" value="378">ORIP - ESPINAL - ( 357 )</option><option label="ORIP - FACATATIVA - ( 156 )" value="149">ORIP - FACATATIVA - ( 156 )</option><option label="ORIP - FILANDIA - ( 284 )" value="321">ORIP - FILANDIA - ( 284 )</option><option label="ORIP - FLORENCIA - ( 420 )" value="289">ORIP - FLORENCIA - ( 420 )</option><option label="ORIP - FREDONIA - ( 010 )" value="391">ORIP - FREDONIA - ( 010 )</option><option label="ORIP - FRESNO - ( 359 )" value="339">ORIP - FRESNO - ( 359 )</option><option label="ORIP - FRONTINO - ( 011 )" value="354">ORIP - FRONTINO - ( 011 )</option><option label="ORIP - FUNDACION - ( 225 )" value="302">ORIP - FUNDACION - ( 225 )</option><option label="ORIP - FUSAGASUGA - ( 157 )" value="336">ORIP - FUSAGASUGA - ( 157 )</option><option label="ORIP - GACHETA - ( 160 )" value="337">ORIP - GACHETA - ( 160 )</option><option label="ORIP - GARAGOA - ( 078 )" value="347">ORIP - GARAGOA - ( 078 )</option><option label="ORIP - GARZON - ( 202 )" value="517">ORIP - GARZON - ( 202 )</option><option label="ORIP - GIRARDOT - ( 307 )" value="338">ORIP - GIRARDOT - ( 307 )</option><option label="ORIP - GIRARDOTA - ( 012 )" value="369">ORIP - GIRARDOTA - ( 012 )</option><option label="ORIP - GUADUAS - ( 162 )" value="272">ORIP - GUADUAS - ( 162 )</option><option label="ORIP - GUAMO - ( 360 )" value="315">ORIP - GUAMO - ( 360 )</option><option label="ORIP - GUAPI - ( 126 )" value="258">ORIP - GUAPI - ( 126 )</option><option label="ORIP - GUATEQUE - ( 079 )" value="477">ORIP - GUATEQUE - ( 079 )</option><option label="ORIP - HONDA - ( 362 )" value="376">ORIP - HONDA - ( 362 )</option><option label="ORIP - IBAGUE - ( 350 )" value="89">ORIP - IBAGUE - ( 350 )</option><option label="ORIP - INIRIDA - ( 500 )" value="293">ORIP - INIRIDA - ( 500 )</option><option label="ORIP - IPIALES - ( 244 )" value="519">ORIP - IPIALES - ( 244 )</option><option label="ORIP - ISTMINA - ( 184 )" value="278">ORIP - ISTMINA - ( 184 )</option><option label="ORIP - ITUANGO - ( 013 )" value="392">ORIP - ITUANGO - ( 013 )</option><option label="ORIP - JERICO - ( 014 )" value="355">ORIP - JERICO - ( 014 )</option><option label="ORIP - LA CEJA - ( 017 )" value="396">ORIP - LA CEJA - ( 017 )</option><option label="ORIP - LA CRUZ - ( 246 )" value="306">ORIP - LA CRUZ - ( 246 )</option><option label="ORIP - LA DORADA - ( 106 )" value="329">ORIP - LA DORADA - ( 106 )</option><option label="ORIP - LA MESA - ( 166 )" value="313">ORIP - LA MESA - ( 166 )</option><option label="ORIP - LA PALMA - ( 167 )" value="273">ORIP - LA PALMA - ( 167 )</option><option label="ORIP - LA PLATA - ( 204 )" value="261">ORIP - LA PLATA - ( 204 )</option><option label="ORIP - LA UNION - ( 248 )" value="267">ORIP - LA UNION - ( 248 )</option><option label="ORIP - LETICIA - ( 400 )" value="277">ORIP - LETICIA - ( 400 )</option><option label="ORIP - LIBANO - ( 364 )" value="377">ORIP - LIBANO - ( 364 )</option><option label="ORIP - LORICA - ( 146 )" value="282">ORIP - LORICA - ( 146 )</option><option label="ORIP - MAGANGUE - ( 064 )" value="346">ORIP - MAGANGUE - ( 064 )</option><option label="ORIP - MAICAO - ( 212 )" value="295">ORIP - MAICAO - ( 212 )</option><option label="ORIP - MALAGA - ( 312 )" value="381">ORIP - MALAGA - ( 312 )</option><option label="ORIP - MANIZALES - ( 100 )" value="49">ORIP - MANIZALES - ( 100 )</option><option label="ORIP - MANZANARES - ( 108 )" value="330">ORIP - MANZANARES - ( 108 )</option><option label="ORIP - MARINILLA - ( 018 )" value="397">ORIP - MARINILLA - ( 018 )</option><option label="ORIP - MEDELLIN NORTE - ( 01N )" value="129">ORIP - MEDELLIN NORTE - ( 01N )</option><option label="ORIP - MEDELLIN SUR - ( 001 )" value="128">ORIP - MEDELLIN SUR - ( 001 )</option><option label="ORIP - MELGAR - ( 366 )" value="358">ORIP - MELGAR - ( 366 )</option><option label="ORIP - MIRAFLORES - ( 082 )" value="348">ORIP - MIRAFLORES - ( 082 )</option><option label="ORIP - MITU - ( 520 )" value="555">ORIP - MITU - ( 520 )</option><option label="ORIP - MOCOA - ( 440 )" value="304">ORIP - MOCOA - ( 440 )</option><option label="ORIP - MOMPOS - ( 065 )" value="386">ORIP - MOMPOS - ( 065 )</option><option label="ORIP - MONIQUIRA - ( 083 )" value="387">ORIP - MONIQUIRA - ( 083 )</option><option label="ORIP - MONTELIBANO - ( 142 )" value="522">ORIP - MONTELIBANO - ( 142 )</option><option label="ORIP - MONTERIA - ( 140 )" value="195">ORIP - MONTERIA - ( 140 )</option><option label="ORIP - NEIRA - ( 110 )" value="331">ORIP - NEIRA - ( 110 )</option><option label="ORIP - NEIVA - ( 200 )" value="191">ORIP - NEIVA - ( 200 )</option><option label="ORIP - NUQUI - ( 186 )" value="279">ORIP - NUQUI - ( 186 )</option><option label="ORIP - OCAÑA - ( 270 )" value="308">ORIP - OCAÑA - ( 270 )</option><option label="ORIP - OROCUE - ( 086 )" value="298">ORIP - OROCUE - ( 086 )</option><option label="ORIP - PACHO - ( 170 )" value="274">ORIP - PACHO - ( 170 )</option><option label="ORIP - PACORA - ( 112 )" value="559">ORIP - PACORA - ( 112 )</option><option label="ORIP - PALMIRA - ( 378 )" value="168">ORIP - PALMIRA - ( 378 )</option><option label="ORIP - PAMPLONA - ( 272 )" value="309">ORIP - PAMPLONA - ( 272 )</option><option label="ORIP - PASTO - ( 240 )" value="194">ORIP - PASTO - ( 240 )</option><option label="ORIP - PATIA EL BORDO - ( 128 )" value="259">ORIP - PATIA EL BORDO - ( 128 )</option><option label="ORIP - PAZ DE ARIPORO - ( 475 )" value="299">ORIP - PAZ DE ARIPORO - ( 475 )</option><option label="ORIP - PENSILVANIA - ( 114 )" value="311">ORIP - PENSILVANIA - ( 114 )</option><option label="ORIP - PEREIRA - ( 290 )" value="90">ORIP - PEREIRA - ( 290 )</option><option label="ORIP - PIEDECUESTA - ( 314 )" value="342">ORIP - PIEDECUESTA - ( 314 )</option><option label="ORIP - PITALITO - ( 206 )" value="95">ORIP - PITALITO - ( 206 )</option><option label="ORIP - PLATO - ( 226 )" value="262">ORIP - PLATO - ( 226 )</option><option label="ORIP - POPAYAN - ( 120 )" value="169">ORIP - POPAYAN - ( 120 )</option><option label="ORIP - PUENTE NACIONAL - ( 315 )" value="359">ORIP - PUENTE NACIONAL - ( 315 )</option><option label="ORIP - PUERTO ASIS - ( 442 )" value="319">ORIP - PUERTO ASIS - ( 442 )</option><option label="ORIP - PUERTO BERRIO - ( 019 )" value="370">ORIP - PUERTO BERRIO - ( 019 )</option><option label="ORIP - PUERTO BOYACA - ( 088 )" value="349">ORIP - PUERTO BOYACA - ( 088 )</option><option label="ORIP - PUERTO CARREÑO - ( 540 )" value="538">ORIP - PUERTO CARREÑO - ( 540 )</option><option label="ORIP - PUERTO LOPEZ - ( 234 )" value="318">ORIP - PUERTO LOPEZ - ( 234 )</option><option label="ORIP - PUERTO TEJADA - ( 130 )" value="260">ORIP - PUERTO TEJADA - ( 130 )</option><option label="ORIP - PURIFICACION - ( 368 )" value="340">ORIP - PURIFICACION - ( 368 )</option><option label="ORIP - QUIBDO - ( 180 )" value="296">ORIP - QUIBDO - ( 180 )</option><option label="ORIP - RAMIRIQUI - ( 090 )" value="458">ORIP - RAMIRIQUI - ( 090 )</option><option label="ORIP - RIOHACHA - ( 210 )" value="294">ORIP - RIOHACHA - ( 210 )</option><option label="ORIP - RIONEGRO - ( 020 )" value="189">ORIP - RIONEGRO - ( 020 )</option><option label="ORIP - RIOSUCIO - ( 115 )" value="271">ORIP - RIOSUCIO - ( 115 )</option><option label="ORIP - ROLDANILLO - ( 380 )" value="497">ORIP - ROLDANILLO - ( 380 )</option><option label="ORIP - SABANALARGA - ( 045 )" value="326">ORIP - SABANALARGA - ( 045 )</option><option label="ORIP - SAHAGUN - ( 148 )" value="283">ORIP - SAHAGUN - ( 148 )</option><option label="ORIP - SALAMINA - ( 118 )" value="312">ORIP - SALAMINA - ( 118 )</option><option label="ORIP - SALAZAR - ( 276 )" value="269">ORIP - SALAZAR - ( 276 )</option><option label="ORIP - SAMANIEGO - ( 250 )" value="327">ORIP - SAMANIEGO - ( 250 )</option><option label="ORIP - SAN ANDRES ISLA - ( 450 )" value="305">ORIP - SAN ANDRES ISLA - ( 450 )</option><option label="ORIP - SAN ANDRES SANTANDER - ( 318 )" value="343">ORIP - SAN ANDRES SANTANDER - ( 318 )</option><option label="ORIP - SAN GIL - ( 319 )" value="382">ORIP - SAN GIL - ( 319 )</option><option label="ORIP - SAN JOSE DEL GUAVIARE - ( 480 )" value="301">ORIP - SAN JOSE DEL GUAVIARE - ( 480 )</option><option label="ORIP - SAN JUAN DEL CESAR - ( 214 )" value="300">ORIP - SAN JUAN DEL CESAR - ( 214 )</option><option label="ORIP - SAN MARCOS - ( 346 )" value="285">ORIP - SAN MARCOS - ( 346 )</option><option label="ORIP - SAN MARTIN - ( 236 )" value="478">ORIP - SAN MARTIN - ( 236 )</option><option label="ORIP - SAN VICENTE DE CHUCURI - ( 320 )" value="383">ORIP - SAN VICENTE DE CHUCURI - ( 320 )</option><option label="ORIP - SAN VICENTE DEL CAGUAN - ( 425 )" value="561">ORIP - SAN VICENTE DEL CAGUAN - ( 425 )</option><option label="ORIP - SANTA BARBARA - ( 023 )" value="398">ORIP - SANTA BARBARA - ( 023 )</option><option label="ORIP - SANTA FE DE ANTIOQUIA - ( 024 )" value="399">ORIP - SANTA FE DE ANTIOQUIA - ( 024 )</option><option label="ORIP - SANTA MARTA - ( 080 )" value="193">ORIP - SANTA MARTA - ( 080 )</option><option label="ORIP - SANTA ROSA DE CABAL - ( 296 )" value="324">ORIP - SANTA ROSA DE CABAL - ( 296 )</option><option label="ORIP - SANTA ROSA DE OSOS - ( 025 )" value="371">ORIP - SANTA ROSA DE OSOS - ( 025 )</option><option label="ORIP - SANTA ROSA DE VITERBO - ( 092 )" value="363">ORIP - SANTA ROSA DE VITERBO - ( 092 )</option><option label="ORIP - SANTANDER DE QUILICHAO - ( 132 )" value="518">ORIP - SANTANDER DE QUILICHAO - ( 132 )</option><option label="ORIP - SANTO DOMINGO - ( 026 )" value="393">ORIP - SANTO DOMINGO - ( 026 )</option><option label="ORIP - SANTUARIO - ( 297 )" value="263">ORIP - SANTUARIO - ( 297 )</option><option label="ORIP - SEGOVIA - ( 027 )" value="394">ORIP - SEGOVIA - ( 027 )</option><option label="ORIP - SEVILLA - ( 382 )" value="264">ORIP - SEVILLA - ( 382 )</option><option label="ORIP - SIBUNDOY - ( 441 )" value="542">ORIP - SIBUNDOY - ( 441 )</option><option label="ORIP - SILVIA - ( 134 )" value="291">ORIP - SILVIA - ( 134 )</option><option label="ORIP - SIMITI - ( 068 )" value="361">ORIP - SIMITI - ( 068 )</option><option label="ORIP - SINCE - ( 347 )" value="286">ORIP - SINCE - ( 347 )</option><option label="ORIP - SINCELEJO - ( 340 )" value="109">ORIP - SINCELEJO - ( 340 )</option><option label="ORIP - SITIO NUEVO - ( 228 )" value="317">ORIP - SITIO NUEVO - ( 228 )</option><option label="ORIP - SOACHA - ( 051 )" value="578">ORIP - SOACHA - ( 051 )</option><option label="ORIP - SOATA - ( 093 )" value="350">ORIP - SOATA - ( 093 )</option><option label="ORIP - SOCHA - ( 094 )" value="388">ORIP - SOCHA - ( 094 )</option><option label="ORIP - SOCORRO - ( 321 )" value="479">ORIP - SOCORRO - ( 321 )</option><option label="ORIP - SOGAMOSO - ( 095 )" value="188">ORIP - SOGAMOSO - ( 095 )</option><option label="ORIP - SOLEDAD - ( 041 )" value="577">ORIP - SOLEDAD - ( 041 )</option><option label="ORIP - SONSON - ( 028 )" value="372">ORIP - SONSON - ( 028 )</option><option label="ORIP - SOPETRAN - ( 029 )" value="373">ORIP - SOPETRAN - ( 029 )</option><option label="ORIP - TAMESIS - ( 032 )" value="400">ORIP - TAMESIS - ( 032 )</option><option label="ORIP - TITIRIBI - ( 033 )" value="374">ORIP - TITIRIBI - ( 033 )</option><option label="ORIP - TULUA - ( 384 )" value="190">ORIP - TULUA - ( 384 )</option><option label="ORIP - TUMACO - ( 252 )" value="268">ORIP - TUMACO - ( 252 )</option><option label="ORIP - TUNJA - ( 070 )" value="152">ORIP - TUNJA - ( 070 )</option><option label="ORIP - TUQUERRES - ( 254 )" value="459">ORIP - TUQUERRES - ( 254 )</option><option label="ORIP - TURBO - ( 034 )" value="395">ORIP - TURBO - ( 034 )</option><option label="ORIP - UBATE - ( 172 )" value="333">ORIP - UBATE - ( 172 )</option><option label="ORIP - URRAO - ( 035 )" value="351">ORIP - URRAO - ( 035 )</option><option label="ORIP - VALLEDUPAR - ( 190 )" value="48">ORIP - VALLEDUPAR - ( 190 )</option><option label="ORIP - VELEZ - ( 324 )" value="360">ORIP - VELEZ - ( 324 )</option><option label="ORIP - VILLAVICENCIO - ( 230 )" value="560">ORIP - VILLAVICENCIO - ( 230 )</option><option label="ORIP - YARUMAL - ( 037 )" value="390">ORIP - YARUMAL - ( 037 )</option><option label="ORIP - YOLOMBO - ( 038 )" value="389">ORIP - YOLOMBO - ( 038 )</option><option label="ORIP - YOPAL - ( 470 )" value="216">ORIP - YOPAL - ( 470 )</option><option label="ORIP - ZAPATOCA - ( 326 )" value="344">ORIP - ZAPATOCA - ( 326 )</option><option label="ORIP - ZIPAQUIRA - ( 176 )" value="418">ORIP - ZIPAQUIRA - ( 176 )</option></select>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="matricula">Número de Matrícula inmobiliaria</label>
+                        <input type="text" id="matricula" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.matricula" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default ng-hide" ng-show="controlPantalla.documento">
+                <div class="panel-heading">Documento</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="tipoDocumento">Tipo de Identificación</label>
+                        <select id="tipoDocumento" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.tipoDocumento" ng-options="option.nombre for option in tipoDocumentos track by option.id"><option label="CÉDULA CIUDADANÍA" value="CC" selected="selected">CÉDULA CIUDADANÍA</option><option label="CÉDULA EXTRANJERÍA" value="CE">CÉDULA EXTRANJERÍA</option><option label="NIT" value="NI">NIT</option><option label="PASAPORTE" value="PA">PASAPORTE</option><option label="PERSONA NO IDENTIFICADA" value="SE">PERSONA NO IDENTIFICADA</option><option label="TARJETA IDENTIDAD" value="TI">TARJETA IDENTIDAD</option></select>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="numeroDocumento">Número de Identificación</label>
+                        <input type="text" id="numeroDocumento" ng-model="datosFormulario.numeroDocumento" class="form-control ng-pristine ng-untouched ng-valid" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default" ng-show="controlPantalla.referenciaCatastral">
+                <div class="panel-heading">Referencia Catastral</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="referenciaCatastral">Referencia Catastral</label>
+                        <input type="text" id="referenciaCatastral" class="form-control ng-valid ng-dirty ng-valid-parse ng-touched" ng-model="datosFormulario.referenciaCatastral" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default ng-hide" ng-show="controlPantalla.cedulaCatastral">
+                <div class="panel-heading">Cédula Catastral</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="cedulaCatastral">Cédula Catastral</label>
+                        <input type="text" id="cedulaCatastral" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.cedulaCatastral" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default ng-hide" ng-show="controlPantalla.propietarioNatural">
+                <div class="panel-heading">Datos del Propietario Natural</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="primerNombre">Primer Nombre</label>
+                        <input type="text" id="primerNombre" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.primerNombre" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="segundoNombre">Segundo Nombre</label>
+                        <input type="text" id="segundoNombre" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.segundoNombre" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="primerApellido">Primer Apellido</label>
+                        <input type="text" id="primerApellido" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.primerApellido" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="segundoApellido">Segundo Apellido</label>
+                        <input type="text" id="segundoApellido" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.segundoApellido" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default ng-hide" ng-show="controlPantalla.propietarioJuridico">
+                <div class="panel-heading">Datos Propietario Jurídico</div>
+                <div class="panel-body">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                        <label for="razonSocial">Razón Social</label>
+                        <input type="text" id="razonSocial" class="form-control ng-pristine ng-untouched ng-valid" ng-model="datosFormulario.razonSocial" ng-keypress="$event.keyCode == 13 &amp;&amp; buscarInmueble()">
+                    </div>
+                </div>
+            </div>
+            <div class="btn-group pull-right">
+                <button class="btn btn-danger" ng-click="buscarInmueble()">Buscar inmueble</button>
+            </div>
+        </div>	
+    </div>
+    <div class="panel panel-primary ng-hide" ng-show="pantallaBusqueda">
+        <div class="panel-heading ng-binding">Consulta General del Inmueble - Datos Básicos del Inmueble</div>
+        <div class="panel-body">
+            <table class="table-condensed table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <td>Consultar</td>
+                        <td>Propietario</td>
+                        <td>Tipo Identificación</td>
+                        <td>Numero de identificacion</td>
+                        <td>Direccion del inmueble</td>
+                        <td>Numero de matricula inmobiliaria</td>
+                        <td>Referencia Catastral</td>
+                        <td>Departamento</td>
+                        <td>Municipio</td>
+                        <td>Nupre</td>                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ngRepeat: registro in datosBusquedaIndices --><tr ng-repeat="registro in datosBusquedaIndices" class="ng-scope">
+                        <td style="text-align: center;">
+                            <a ng-click="consultarMatricula(registro)">CONSULTAR</a>
+                            <img class="img-warn ng-hide" ng-show="registro.estado != 0" src="./img/warning-icon-hi.png" alt="La matricula esta desincronizada" title="La matricula esta desincronizada">
+                        </td>
+                        <td class="ng-binding">PARROQUIA DE SAN DIONISIO.<br>
+                            <span class="pull-right ng-binding">Total:1</span>
+                            <br><a class="pull-right" ng-click="mostrarPropietarios(registro.propietarios)">Ver más</a></td>
+                        <td class="ng-binding">NIT</td>
+                        <td class="ng-binding">8301081012</td>
+                        <td class="ng-binding">CL 144 147A 20 IN 17 (DIRECCION CATASTRAL)</td>
+                        <td class="ng-binding">50N-20389018</td>
+                        <td class="ng-binding">AAA0180UNLW</td>
+                        <td class="ng-binding">BOGOTÁ D.C.</td>
+                        <td class="ng-binding">BOGOTÁ, D.C.</td>
+                        <td class="ng-binding"></td>                        
+                    </tr><!-- end ngRepeat: registro in datosBusquedaIndices -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel panel-primary ng-hide" ng-show="pantallaSDH &amp;&amp; !sdh">
+        <div class="panel-heading">Confirmación Referencia Catastral</div>
+        <div class="panel-body">
+
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label>Círculo Registral</label>
+                    <span class="form-control ng-binding"></span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label>Número de Matrícula Inmobiliaria</label>
+                    <span class="form-control ng-binding"></span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label>Cédula Catastral</label>
+                    <span class="form-control ng-binding"></span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label>Referencia Catastral</label>
+                    <span class="form-control ng-binding"></span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label>Confirme Referencia Catastral</label>
+                    <input type="text" class="form-control ng-pristine ng-untouched ng-valid" ng-model="confirmacionReferenciaCatastral">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-primary" id="logosSDH">
+        <div class="panel-body">
+            <div class="col-xs-6 imgVUR" id="logoVUR"><img src="img/image_header_vur.png"></div>
+            <div class="col-xs-6 imgSDH" id="logoSDH"><img src="img/logoSDH.png"></div>
+        </div>
+    </div>
+    <div class="panel panel-primary infoSDH ng-hide" ng-show="pantallaSDH &amp;&amp; sdh">
+        <div class="panel-heading">Consulta de Estado de Cuenta por Concepto Predial</div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Fecha: </span>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Hora: </span>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">No. Consulta: </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">N° Matrícula Inmobiliaría: </span>-
+                </div>
+                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 ng-binding">
+                    <span class="span-titulo">Referencia Catastral: </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-primary infoSDH ng-hide" ng-show="pantallaSDH &amp;&amp; sdh">
+        <div class="panel-body">
+            <table class="table table-striped tabla-datos-basicos">
+                <thead>
+                    <tr>
+                        <td rowspan="2"><b>AÑO</b></td>
+                        <td colspan="2"><b>DECLARACIÓN</b></td>
+                        <td rowspan="2"><b>SALDO A CARGO</b></td>
+                        <td colspan="2"><b>ACTOS ADMINISTRATIVOS</b></td>
+                    </tr>
+                    <tr>
+                        <td><b>SI</b></td>
+                        <td><b>NO</b></td>
+                        <td><b>SI</b></td>
+                        <td><b>NO</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ngRepeat: item in sdh.referencias -->
+                </tbody>
+            </table>
+            <div class="col-lg-12">
+                <p>Esta información se expide sin perjuicio de los procesos que adelanten las dependencias de la Dirección Distrital de Impuestos de Bogotá y de las facultades de fiscalización, verificación y corrección que tiene la Administración; situaciones que pueden presentar modificaciones a la información aquí presentada.</p>
+                <p><em><ins>Válido para insertar en el protocolo Notarial</ins></em></p>
+                <p class="small">www.vur.gov.co</p>
+            </div>
+            <div class="row infoUsuario small">
+                <div class="col-xs-6 pull-right">
+                    <div class="col-xs-12 ng-binding">Usuario: </div>
+                    <div class="col-xs-12 ng-binding">Nombre: </div>
+                    <div class="col-xs-12 ng-binding">Entidad: </div>
+                    <div class="col-xs-12 ng-binding">Ciudad: </div>
+                    <div class="col-xs-12 ng-binding">IP: </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-primary datos-basicos" ng-show="pantallaDatosBasicos">
+        <div class="panel-heading">Datos Básicos - Certificado de Tradición y Libertad</div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Fecha: </span>08/08/2025
+                </div>
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Hora: </span>12:41 PM
+                </div>
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">No. Consulta: </span>693063704
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">N° Matrícula Inmobiliaría: </span>50N-20389018
+                </div>
+                <div class="col-md-8 col-lg-8 ng-binding">
+                    <span class="span-titulo">Referencia Catastral: </span>AAA0180UNLW
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Departamento: </span>BOGOTA D.C.
+                </div>
+                <div class="col-md-8 col-lg-8 ng-binding">
+                    <span class="span-titulo">Referencia Catastral Anterior: </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Municipio: </span>BOGOTA D. C.
+                </div>
+                <div class="col-md-8 col-lg-8 ng-binding">
+                    <span class="span-titulo">Cédula Catastral: </span>AAA0180UNLW
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Vereda: </span>BOGOTA D. C.
+                </div>
+                <div class="col-md-4 col-lg-4 ng-binding">
+                    <span class="span-titulo">Nupre: </span>
+                </div>
+                <div class="col-md-4 col-lg-4"></div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-primary datos-basicos" ng-show="pantallaDatosBasicos">
+        <div class="panel-body">
+            <div class="row single-child">
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Dirección Actual del Inmueble: </span> CL 144 147A 20 IN 17 (DIRECCION CATASTRAL)
+                </div>
+            </div>
+            <div class="row single-child">
+                <div class="col-lg-12 col-md-12">
+                    <span class="span-titulo">Direcciones Anteriores: </span>
+                    <ul>
+                        <!-- ngRepeat: dir in datosDetalle.direccionesAnteriores --><li ng-repeat="dir in datosDetalle.direccionesAnteriores" class="ng-binding ng-scope">CALLE 143 F #147 A-20 INTERIOR 17 CONJUNTO RESIDENCIAL FONTANAR DEL RIO P.H. SUPERMANZ 3 SUPERL 3.</li><!-- end ngRepeat: dir in datosDetalle.direccionesAnteriores -->
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Determinacion: </span> 
+                </div>                 
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Destinacion economica: </span> 
+                </div>                
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Modalidad: </span> 
+                </div>
+            </div>           
+            <div class="row">
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Fecha de Apertura del Folio: </span> 05/02/2003
+                </div>
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Tipo de Instrumento: </span> ESCRITURA
+                </div>
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Fecha de Instrumento: </span> 28/01/2003
+                </div>
+            </div>
+            <div class="row single-child">
+                <div class="col-lg-4 col-md-4 ng-binding">
+                    <span class="span-titulo">Estado Folio: </span> ACTIVO
+                </div>                        
+            </div>            
+            <div class="row single-child">
+                <div class="col-lg-12 col-md-12">
+                    <span class="span-titulo">Matrícula(s) Matriz: </span> 
+                    <ul>
+                        <!-- ngRepeat: matriz in datosDetalle.matriculasMatriz --><li ng-repeat="matriz in datosDetalle.matriculasMatriz" class="ng-binding ng-scope">50N-20357411</li><!-- end ngRepeat: matriz in datosDetalle.matriculasMatriz -->
+                    </ul>
+                </div>
+            </div>
+            <div class="row single-child">
+                <div class="col-lg-12 col-md-12">
+                    <span class="span-titulo">Matrícula(s) Derivada(s): </span> 
+                    <ul>
+                        <!-- ngRepeat: derivadas in datosDetalle.matriculasDerivadas -->
+                    </ul>
+                </div>
+            </div>
+            <div class="row single-child">
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Tipo de Predio: </span> URBANO
+                </div>
+            </div>
+            <div class="row ng-hide" ng-show="tierras">
+                <h3>Alertas en protección, restitución y formalización</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>		
+                            <td>Alertas en protección, restitución y formalización</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosDetalle.medidasCautelares1 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="row ng-hide" ng-show="tierras">
+                <h3>Alertas comunicaciones, suspensiones y acumulaciones procesales</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>		
+                            <td>ORIGEN</td>
+                            <td>DESCRIPCIÓN</td>
+                            <td>FECHA</td>
+                            <td>DOCUMENTO</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosDetalle.documentos -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="row single-child">
+                <h3>Propietarios</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>		
+                            <td>NÚMERO DOCUMENTO</td>
+                            <td>TIPO IDENTIFICACIÓN</td>
+                            <td>NOMBRES-APELLIDOS (RAZÓN SOCIAL)</td>
+                            <td>PARTICIPACIÓN</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosDetalle.propietarios|itemsPerPage:10 : 'datosPropietarios' --><tr pagination-id="datosPropietarios" ng-repeat="registro in datosDetalle.propietarios|itemsPerPage:10 : 'datosPropietarios'" class="ng-scope">
+                            <td class="ng-binding">8301081012</td>
+                            <td class="ng-binding">NIT</td>
+                            <td class="ng-binding">PARROQUIA DE SAN DIONISIO.</td>
+                            <td class="ng-binding">DIOCESIS DE ENGATIVA DE BOGOTA</td>
+                        </tr><!-- end ngRepeat: registro in datosDetalle.propietarios|itemsPerPage:10 : 'datosPropietarios' -->
+                    </tbody>
+                </table>
+                <dir-pagination-controls max-size="5" direction-links="true" boundary-links="true" pagination-id="datosPropietarios" class="ng-isolate-scope"><!-- ngIf: 1 < pages.length || !autoHide --></dir-pagination-controls>
+            </div>
+
+            <div class="row single-child">
+                <h3>Complementaciones</h3>
+                <hr>
+                <div class="col-lg-11 col-md-11 pull-right ng-binding">
+                    ASOCIACION DE VIVIENDA BOGOTA SIGLO XXI SUBA ADQUIRIO POR COMPRA A GUTIERREZ MENDEZ LUIS EDUARDO SEGUN ESCRITURA 1541 DEL 18-07-96 NOTARIA 10 DE BOGOTA. ESTE ADQUIRIO POR COMPRA A PEDRO CAMPOS Y CIA LTDA SEGUN ESCRITURA 576 DEL 29-04-80 NOTARIA UNICA DE ZIPAQUIRA. ESTA ADQUIRIO POR APORTE CONSTITUCION SOCIEDAD DE JIMENEZ DE CAMPOS TERESA SEGUN ESCRITURA 1035 DEL 5-09-75 NOTARIA 22 DE BOGOTA. ESTA ADQUIRIO POR COMPRA A GONZALEZ ANGEL MARIA SEGUN ESCRITURA 4966 DEL 23-12-74 NOTARIA 8 DE BOGOTA. ESTE ADQUIRIO POR COMPRA A CAMPOS CURREA PEDRO JOSE SEGUN ESCRITURA 2834 DEL 14-08-74 NOTARIA 8 DE BOGOTA. ESTE ADQUIRIO POR ADJUDICACION SUCESION DE CAMPOS CORTES PEDRO JOSE SEGUN SENTENCIA DEL 15-06-66 DEL JUZGADO 17 CIVIL DE BOGOTA. REGISTRADA EL 19-02-69 EN EL FOLIO 050-169793...MDA.
+                </div>
+            </div>
+
+            <div class="row single-child">
+                <h3>Cabidad y Linderos</h3>
+                <hr>
+                <div class="col-lg-11 col-md-11 pull-right ng-binding">
+                    Contenidos en ESCRITURA Nro 2435 de fecha 21-12-2002 en NOTARIA 63 de BOGOTA D.C. INTERIOR 17 con area de 52.36 M2 (AREA TOTAL) con coeficiente de 1.075% (ART.11 DEL DECRETO 1711 DE JULIO 6/1984).
+                </div>
+            </div>
+            <div class="row single-child">
+                <h3>Linderos Tecnicamente Definidos</h3>
+                <hr>
+                <div class="col-lg-11 col-md-11 pull-right ng-binding">
+                    
+                </div>
+            </div>
+            
+            <div class="row">
+                <h3>Area Y Coeficiente</h3>
+                <hr>
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Area de terreno Hectareas: </span> 
+                    <span class="span-titulo">Metros: </span> 
+                    <span class="span-titulo">Area Centimietros: </span> 
+                </div>
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Area Privada Metros: </span> 
+                    <span class="span-titulo">Centimietros: </span>                     
+                </div>
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Area Construida Metros: </span> 
+                    <span class="span-titulo">Centimietros: </span>                     
+                </div>
+                <div class="col-lg-12 col-md-12 ng-binding">
+                    <span class="span-titulo">Coeficiente: </span>  %
+                </div>
+            </div>
+            
+            <div class="row single-child">
+                <h3>Salvedades</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>					
+                            <td>NÚMERO DE ANOTACIÓN</td>
+                            <td>NÚMERO DE CORRECCIÓN</td>
+                            <td>RADICACIÓN DE ANOTACIÓN</td>
+                            <td>FECHA DE SALVEDAD</td>
+                            <td>RADICACIÓN DE SALVEDAD</td>
+                            <td>DESCRIPCIÓN SALVEDAD FOLIO</td>
+                            <td>COMENTARIO SALVEDAD FOLIO</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosDetalle.salvedades --><tr ng-repeat="registro in datosDetalle.salvedades" class="ng-scope">
+                            <td class="ng-binding">0</td>
+                            <td class="ng-binding">1</td>
+                            <td class="ng-binding"></td>
+                            <td class="ng-binding">07/12/2010</td>
+                            <td class="ng-binding">C2010-14452</td>
+                            <td class="ng-binding">SE ACTUALIZA NUMERO CATASTRAL CON EL C.H.I.P., SE INCLUYE DIRECCION ACTUAL, SUMINISTRADA POR LA U.A.E.C.D., SEGUN RES. NO. 0350 DE 24/07/2007 PROFERIDA POR ESA ENTIDAD Y RES. NO. 5386 DE 14/08/2007 EXPEDIDA POR LA S.N.R.</td>
+                            <td class="ng-binding"></td>
+                        </tr><!-- end ngRepeat: registro in datosDetalle.salvedades -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="row single-child">
+                <h3>Trámites en Curso</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <td>RADICADO</td>
+                            <td>TIPO</td>
+                            <td>FECHA</td>
+                            <td>ENTIDAD ORIGEN</td>
+                            <td>CIUDAD</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosDetalle.tramites -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel panel-primary single-child" id="aclaracion">
+                <div class="panel-body">
+                    <h3>IMPORTANTE</h3>
+                    Tenga en cuenta que si usted está consultando un predio que ha sido objeto de venta(s) parciales y tiene múltiples propietarios, el resultado de la consulta reflejará únicamente el propietario o los propietarios que intervinieron en la última venta parcial.
+                    <br>
+                    En caso de constitución de usufructo el sistema reflejará como propietario a los beneficiarios de dicho acto.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-primary ng-hide" ng-show="pantallaDatosJuridicos">
+        <div class="panel-heading">Estado Jurídico del Inmueble</div>
+        <div class="panel-body">
+            <div class="col-md-4 ng-binding">
+                <b>Fecha:</b> 
+            </div>
+            <div class="col-md-4 ng-binding">
+                <b>Hora:</b> 
+            </div>
+            <div class="col-md-4 ng-binding">
+                <b>No. Consulta: </b> 
+            </div> 
+            <div class="col-md-4 ng-binding">
+                <b>No. Matricula Inmobiliaria: </b> -
+            </div>
+            <div class="col-md-8 ng-binding">
+                <b>Referencia Catastral: </b> 
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel panel-primary ng-hide" ng-show="pantallaDatosJuridicos">
+        <div class="panel-body">
+            <div class="row ng-hide" ng-show="tierras">
+                <h3>Alertas en protección, restitución y formalización</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>		
+                            <td>Alertas en protección, restitución y formalización</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosJuridicos.medidasCautelares1 -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="row ng-hide" ng-show="tierras">
+                <h3>Alertas comunicaciones, suspensiones y acumulaciones procesales</h3>
+                <hr>
+                <table class="table-condensed table table-striped table-bordered">
+                    <thead>
+                        <tr>		
+                            <td>ORIGEN</td>
+                            <td>DESCRIPCIÓN</td>
+                            <td>FECHA</td>
+                            <td>DOCUMENTO</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- ngRepeat: registro in datosJuridicos.documentos -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tabbable ng-isolate-scope"><ul class="nav nav-tabs"><!-- ngRepeat: pane in panes --><li ng-repeat="pane in panes" ng-class="{active:pane.selected}" class="ng-scope active"><a href="" ng-click="select(pane)" class="ng-binding">Arbol</a></li><!-- end ngRepeat: pane in panes --><li ng-repeat="pane in panes" ng-class="{active:pane.selected}" class="ng-scope"><a href="" ng-click="select(pane)" class="ng-binding">Lista</a></li><!-- end ngRepeat: pane in panes --></ul><div class="tab-content" ng-transclude="">
+                <div class="tab-pane ng-scope ng-isolate-scope active" ng-class="{active: selected}" ng-transclude="" title="Arbol">
+                    <div class="row ng-scope">
+                        <ul class="nav nav-list nav-pills nav-stacked abn-tree ng-isolate-scope" tree-data="datosJuridicos.arbolAnotaciones" expand-level="0">
+  <!-- ngRepeat: row in tree_rows | filter:{visible:true} track by row.branch.uid -->
+</ul>
+                    </div>
+                </div>
+                <div class="tab-pane ng-scope ng-isolate-scope" ng-class="{active: selected}" ng-transclude="" title="Lista">
+                    <!-- ngRepeat: anotacion in datosJuridicos.textoAnotaciones1 -->
+                </div>
+            </div></div>
+        </div>
+    </div>
+
+    <div id="propietariosModal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">×</button>
+                    <h4 class="modal-title">Propietarios</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <table class="table-condensed table table-striped table-bordered">
+                            <thead>
+                                <tr>		
+                                    <td>NÚMERO DOCUMENTO</td>
+                                    <td>TIPO IDENTIFICACIÓN</td>
+                                    <td>PROPIETARIO</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ngRepeat: registro in datosBusquedaIndices.indicesPropietarios|itemsPerPage:5 : 'indicePropietarios' -->
+                            </tbody>
+                        </table>
+                        <dir-pagination-controls max-size="8" direction-links="true" boundary-links="true" pagination-id="indicePropietarios" class="ng-isolate-scope"><!-- ngIf: 1 < pages.length || !autoHide --></dir-pagination-controls>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-primary panel-botones" ng-hide="pantallaFiltros">
+        <div class="panel-body">
+            <div class="row">
+                <div class="btn-group pull-right">
+                    <button class="btn btn-danger ng-hide" ng-show="pantallaSDH &amp;&amp; sdh" ng-click="imprimir()">Imprimir</button>
+                    <button class="btn btn-danger ng-hide" ng-show="pantallaSDH &amp;&amp; !sdh" ng-click="consultarSDH()">Confirmar</button>
+                    <button class="btn btn-danger" ng-click="reiniciar()">Buscar Inmueble</button>
+                </div>
+            </div> 
+        </div>
+    </div>
+</div></div>
+        
+        <div id="esperaModal" class="modal fade" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-4 col-sm-6"><img src="img/loading_spinner.gif" style="width: 70px"></div>
+                            <div class="col-lg-8 col-md-8 col-sm-6">Por favor espere mientras consultamos su información</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script type="text/javascript" src="./js/main.js"></script>
+        <script type="text/javascript" src="./js/controllers/mainCtrl.js"></script>
+        <script type="text/javascript" src="./js/routes.js"></script>
+        <script type="text/javascript" src="./js/vendor/abn_tree_directive.js"></script>
+    
+
+</body></html>
+            </body>
+            </html>
+            
